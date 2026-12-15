@@ -28,6 +28,11 @@ struct Game {
     // Is there a card after the one that is showing now?
     var hasNextCard: Bool {
         return position + 1 < cards.count
+        
+        // The card that is showing now.
+        var currentCard: Int {
+            return cards[position]
+        }
     }
     
 }
