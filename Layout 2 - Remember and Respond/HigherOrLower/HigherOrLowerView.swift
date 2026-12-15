@@ -76,8 +76,14 @@ struct HigherOrLowerView: View {
         // Add one to the score if the guess was right.
         if nextCard > game.cards[game.position] {
             game.score += 1
+            game.message = "Right! The next card is \(nextCard)."
+        } else {
+            game.message = "Wrong. The next card is \(nextCard)."
         }
         game.position += 1
+        if !game.hasNextCard {
+            game.message = "Game over. Your score is \(game.score)."
+        }
     }
      
     // Runs when the player clicks Lower.
