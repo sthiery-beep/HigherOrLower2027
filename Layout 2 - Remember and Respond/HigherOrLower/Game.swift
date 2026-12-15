@@ -23,4 +23,11 @@ struct Game {
     // What the game is saying to the player
     var message: String
     
+    // MARK: - Computed properties
+     
+    // Is there a card after the one that is showing now?
+    var hasNextCard: Bool {
+        return position + 1 < cards.count
+    }
+    
 }

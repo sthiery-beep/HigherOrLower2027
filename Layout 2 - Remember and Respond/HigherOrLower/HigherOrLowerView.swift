@@ -54,11 +54,13 @@ struct HigherOrLowerView: View {
                     guessHigher()
                 }
                 .buttonStyle(.borderedProminent)
+                .disabled(!game.hasNextCard)
                  
                 Button("Lower") {
                     guessLower()
                 }
                 .buttonStyle(.borderedProminent)
+                .disabled(!game.hasNextCard)
             }
 
         }
