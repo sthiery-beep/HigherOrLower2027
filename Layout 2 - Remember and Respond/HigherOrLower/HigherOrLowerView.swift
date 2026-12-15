@@ -8,6 +8,16 @@
 import SwiftUI
 
 struct HigherOrLowerView: View {
+    
+    // Mark: - Stored Porpeties
+    
+    // The game the scren shows.
+    @State var game: Game = Game(
+        cards: [7, 3, 10, 1, 8, 12, 9, 2, 11],
+        position: 0,
+        score: 0,
+        message: "Will the next card be higher or lower?"
+    )
 
     // MARK: - Computed properties
 
@@ -19,14 +29,14 @@ struct HigherOrLowerView: View {
                 Text("Higher or Lower")
                     .font(.title2)
                 Spacer()
-                Text("Score: 0")
+                Text("Score: \(game.score)")
                     .font(.title2)
             }
 
             Spacer()
 
             // The card showing now.
-            Text("7")
+            Text("\(game.cards[game.position])")
                 .font(.system(size: 80))
                 .foregroundStyle(Color.black)
                 .frame(width: 120, height: 180)
@@ -34,19 +44,19 @@ struct HigherOrLowerView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 16))
 
             // A message for the player.
-            Text("Will the next card be higher or lower?")
+            Text(game.message)
 
             Spacer()
 
             // The two guesses, side by side.
             HStack {
                 Button("Higher") {
-                    // Nothing happens yet.
+                    game.position += 1
                 }
                 .buttonStyle(.borderedProminent)
-
+                 
                 Button("Lower") {
-                    // Nothing happens yet.
+                    game.position += 1
                 }
                 .buttonStyle(.borderedProminent)
             }
