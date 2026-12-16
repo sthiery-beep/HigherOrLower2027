@@ -52,7 +52,7 @@ struct HigherOrLowerView: View {
             // The title and the score, pushed apart.
             HStack {
                 Text("Higher or Lower")
-                    .font(.title2)
+                    .font(.title3)
                 Spacer()
                 Text("Score: \(game.score)")
                     .font(.title2)
@@ -67,9 +67,9 @@ struct HigherOrLowerView: View {
             // The card showing now.
             Text("\(game.cards[game.position])")
                 .font(.system(size: 80))
-                .foregroundStyle(Color.black)
+                .foregroundStyle(Color.orange)
                 .frame(width: 120, height: 180)
-                .background(Color.white)
+                .background(Color.blue)
                 .clipShape(RoundedRectangle(cornerRadius: 16))
 
             // A message for the player.
